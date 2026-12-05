@@ -1,0 +1,212 @@
+/* style.css — the Lantern's cockpit: dark starfield chrome, amber
+   lantern accents, monospace readouts. One job: make the HUD and
+   panels fit the fiction and stay readable over the canvas. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  background: #02040a;
+  color: #dfe9f5;
+  font-family: "Courier New", monospace;
+  overflow: hidden;
+}
+
+#wrap {
+  position: relative;
+  width: 1280px;
+  height: 800px;
+  margin: 0 auto;
+}
+
+#game { display: block; width: 1280px; height: 800px; }
+
+/* --- HUD --- */
+#hud {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 16px;
+  background: linear-gradient(rgba(2, 6, 16, 0.85), rgba(2, 6, 16, 0));
+  pointer-events: none;
+}
+
+.hud-title {
+  font-size: 15px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  color: #ffd27a;
+  margin-bottom: 6px;
+}
+
+.hud-row { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+
+.hud-label { font-size: 12px; color: #8fa8c8; letter-spacing: 1px; }
+
+.hud-value { font-size: 13px; color: #e8f4ff; font-weight: bold; }
+
+.hud-value.sol { color: #ffd27a; font-size: 14px; }
+
+.bar {
+  width: 180px;
+  height: 12px;
+  background: rgba(120, 150, 200, 0.25);
+  border: 1px solid #4a6a8a;
+}
+
+.bar-fill { height: 100%; background: #57c785; transition: width 0.2s; }
+
+.bar-fill.low { background: #e05a4e; }
+
+.objective { font-size: 12px; color: #a8d8ff; margin-top: 4px; max-width: 640px; }
+
+.hud-right { display: flex; flex-direction: column; gap: 8px; pointer-events: auto; }
+
+.hud-btn {
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  color: #0a1424;
+  background: #ffd27a;
+  border: none;
+  padding: 9px 14px;
+  cursor: pointer;
+}
+
+.hud-btn:hover { background: #ffe0a0; }
+
+.hud-btn:disabled { background: #5a6a7a; color: #c8d4e0; cursor: default; }
+
+.hud-btn:active { transform: translateY(1px); }
+
+/* --- Expedition log --- */
+#logPanel {
+  position: absolute;
+  left: 16px;
+  bottom: 52px;
+  width: 460px;
+  background: rgba(2, 8, 18, 0.78);
+  border: 1px solid rgba(120, 170, 220, 0.35);
+  padding: 10px 12px;
+  pointer-events: none;
+}
+
+.log-title { font-size: 12px; letter-spacing: 2px; color: #ffd27a; margin-bottom: 6px; }
+
+#logList { list-style: none; }
+
+#logList li {
+  font-size: 12px;
+  line-height: 1.5;
+  color: #c8dcf0;
+  padding: 2px 0;
+  border-top: 1px solid rgba(120, 150, 200, 0.15);
+}
+
+#logList li:first-child { color: #ffffff; }
+
+.log-sol { color: #ffd27a; font-weight: bold; }
+
+/* --- Hint line and discovery banner --- */
+.hint {
+  position: absolute;
+  left: 0; right: 0;
+  bottom: 14px;
+  text-align: center;
+  font-size: 13px;
+  color: #8fa8c8;
+  pointer-events: none;
+}
+
+.hint.hot { color: #7dffc8; font-weight: bold; }
+
+#banner {
+  position: absolute;
+  top: 120px; left: 0; right: 0;
+  text-align: center;
+  font-size: 26px;
+  font-weight: bold;
+  letter-spacing: 3px;
+  color: #ffd27a;
+  text-shadow: 0 0 18px rgba(255, 210, 122, 0.8), 0 2px 0 rgba(0, 0, 0, 0.9);
+  background: rgba(2, 8, 18, 0.65);
+  padding: 10px 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+#banner.show { opacity: 1; }
+
+/* --- Station panel --- */
+#stationPanel {
+  display: none;
+  position: absolute;
+  right: 16px;
+  top: 120px;
+  width: 300px;
+  background: rgba(2, 10, 20, 0.9);
+  border: 1px solid #ffd27a;
+  padding: 14px;
+}
+
+.station-title { font-size: 14px; font-weight: bold; color: #ffd27a; letter-spacing: 1px; }
+
+.station-text { font-size: 12px; color: #c8dcf0; margin: 8px 0; line-height: 1.5; }
+
+.station-btns { display: flex; flex-direction: column; gap: 8px; }
+
+.station-note { font-size: 11px; color: #8fa8c8; margin-top: 10px; font-style: italic; }
+
+/* --- Title and end screens --- */
+#titleScreen, #endScreen {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(2, 4, 12, 0.72);
+}
+
+#endScreen { display: none; }
+
+.panel {
+  width: 620px;
+  background: rgba(4, 10, 22, 0.95);
+  border: 1px solid #ffd27a;
+  padding: 32px 36px;
+  text-align: center;
+}
+
+.panel h1 {
+  font-size: 40px;
+  letter-spacing: 6px;
+  color: #ffd27a;
+  margin-bottom: 14px;
+}
+
+.panel p { font-size: 14px; line-height: 1.7; color: #c8dcf0; margin-bottom: 12px; }
+
+.panel .tagline { font-size: 16px; color: #e8f4ff; }
+
+.panel .keys { font-size: 12px; color: #8fa8c8; margin-top: 16px; }
+
+.big-btn {
+  font-family: inherit;
+  font-size: 17px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  color: #0a1424;
+  background: #ffd27a;
+  border: none;
+  padding: 14px 28px;
+  cursor: pointer;
+  margin-top: 8px;
+}
+
+.big-btn:hover { background: #ffe0a0; }
+
+.end-title.win { color: #7dffc8; }
+
+.end-title.lose { color: #e05a4e; }
+
+#endStats p { font-size: 15px; }
