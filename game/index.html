@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FARLIGHT SURVEY — a space exploration game</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="wrap">
+  <canvas id="game" width="1280" height="800"></canvas>
+
+  <!-- Cockpit HUD: resources, clock, objective -->
+  <div id="hud">
+    <div class="hud-left">
+      <div class="hud-title">SS LANTERN · VEYRA SYSTEM</div>
+      <div class="hud-row">
+        <span class="hud-label">FUEL</span>
+        <div class="bar"><div id="fuelBar" class="bar-fill" style="width:100%"></div></div>
+        <span id="fuelText" class="hud-value">100 / 100</span>
+      </div>
+      <div class="hud-row">
+        <span class="hud-label">ORE</span><span id="oreText" class="hud-value">0 / 60</span>
+        <span class="hud-label">CREDITS</span><span id="creditText" class="hud-value">20</span>
+        <span class="hud-label">DATA</span><span id="dataText" class="hud-value">0 discoveries · 0 data</span>
+      </div>
+      <div class="hud-row">
+        <span id="solText" class="hud-value sol">SOL 1 / 12</span>
+        <span id="speedText" class="hud-value">SPD 0</span>
+      </div>
+      <div id="objectiveText" class="objective">OBJECTIVE: mine 60 ore + 5 discoveries, then dock at Lantern Home</div>
+    </div>
+    <div class="hud-right">
+      <button id="scanBtn" class="hud-btn" type="button">SCAN (E)</button>
+      <button id="muteBtn" class="hud-btn" type="button">SOUND: CLICK TO ENABLE</button>
+    </div>
+  </div>
+
+  <!-- Expedition log -->
+  <div id="logPanel">
+    <div class="log-title">EXPEDITION LOG</div>
+    <ul id="logList"></ul>
+  </div>
+
+  <div id="hintText" class="hint">WASD / arrows — thrust · Click — autopilot · E — scan · H — mine</div>
+  <div id="banner"></div>
+
+  <!-- Station panel: sell, refuel, upgrades -->
+  <div id="stationPanel">
+    <div class="station-title">LANTERN HOME — DOCKED</div>
+    <div id="stationText" class="station-text"></div>
+    <div class="station-btns">
+      <button id="sellBtn" class="hud-btn" type="button">SELL ORE (3 cr each)</button>
+      <button id="refuelBtn" class="hud-btn" type="button">REFUEL (1 cr / unit)</button>
+      <button id="upgradeThruster" class="hud-btn" type="button">Efficient thruster — 60 cr</button>
+      <button id="upgradeScanner" class="hud-btn" type="button">Deep scanner — 50 cr</button>
+    </div>
+    <div id="dockHint" class="station-note">Fly out when ready — the quota waits in the dark.</div>
+  </div>
+
+  <!-- Title screen -->
+  <div id="titleScreen">
+    <div class="panel">
+      <h1>FARLIGHT SURVEY</h1>
+      <p class="tagline">Pilot the survey ship <b>SS Lantern</b> through the Veyra system.</p>
+      <p>Thrust with <b>WASD / arrows</b> or click anywhere to set an autopilot waypoint.
+      Press <b>E</b> to scan for ore, ice and xenocrystal. Hold <b>H</b> to mine.
+      Outer worlds are richer — and costlier to reach.</p>
+      <p>Meet the quota — <b>60 ore + 5 discoveries in 12 sols</b> — then dock at
+      <b>Lantern Home</b> before fuel or time runs out. Anomalies may fit you a
+      better thruster, a deeper scanner, or a secret worth chasing.</p>
+      <button id="startBtn" class="big-btn" type="button">LAUNCH EXPEDITION</button>
+      <p class="keys">WASD thrust · Click autopilot · E scan · H mine · R restart</p>
+    </div>
+  </div>
+
+  <!-- End screen -->
+  <div id="endScreen">
+    <div class="panel">
+      <h1 id="endTitle" class="end-title win">SURVEY COMPLETE</h1>
+      <div id="endStats"></div>
+      <button id="restartBtn" class="big-btn" type="button">FLY AGAIN (R)</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/system.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/ship.js"></script>
+<script src="js/scan.js"></script>
+<script src="js/render.js"></script>
+<script src="js/hud.js"></script>
+<script src="js/shots.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
